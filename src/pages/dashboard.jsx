@@ -1,5 +1,7 @@
 import { useState,useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import API from  "../components/api"
+
 
 function Dashboard() {
     const location = useLocation();
@@ -15,14 +17,18 @@ function Dashboard() {
     useEffect(()=>{
         setUserdata(location.state)
         console.log(userdata)
-    },[count,add])
+    },)
+
+    const checkendpoint= async()=>{
+    const response=await API.get("/api/get");
+    console.log(response.data,response.data.message)
+    }
 
     return ( 
         <>
-            <div>{userdata.username}</div>
-           <div>{userdata.password}</div>
-           <button onClick={()=>setCount(count+1)}>count</button>
-           <button onClick={()=>setAdd(add+1)}>add</button>
+        
+        <button onClick={checkendpoint}>count</button>
+           
            
 
         </>
