@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import API from "../components/api"
 
 function Login() {
   //const[email, setEmail] = useState("")
   //const[pass, setPass] = useState("")
-  const Navigate = useNavigate();
+const Navigate = useNavigate();
 const location=useLocation()
-  const[Logindata, setLogindata] = useState({
-    username:"",
+const[Logindata, setLogindata] = useState({
+    email:"",
     password:""
   })
  const registerdata=location.state
@@ -20,31 +21,32 @@ const location=useLocation()
     })
   }
 
-  const handlesubmit = (event)=>{
+  const handlesubmit = async(event)=>{
     event.preventDefault();
-   
-  console.log(registerdata)
-  console.log(Logindata)
-  if(registerdata.name===Logindata.username && registerdata.password===Logindata.password)
-  {
-    alert ("Login Successful")
-    Navigate("/dashboard",
+   try{
+    const response=await API.post("/api/users/login",Logindata)
+    if(response.data.success === true)
     {
-      state:Logindata
+      alert("login successful")
+      Navigate("/dashboard",{
+        state:response.data.userdata
+      })
     }
-    
-   ) }
-    else{
-      alert("please enter the valid credential")
-    }
+
+   }
+   catch(error)
+   {
+    console.log(error.response.data)
+   }
+  
   }
     return ( 
     <>
       <div className="min-h-screen bg-amber-50 flex flex-col items-center justify-center px-4 py-8">
         <div className="text-5xl text-center py-8">Login</div>
         <form  className="border-2 gap-4  bg-cyan-100 flex flex-col  ml-2 py-2 p-4 "onSubmit={handlesubmit}>
-          <div className="text-2xl">UserName:</div>
-        <input  className="bg-white border-2 border-black" type="text" required placeholder="Enter your username" name="username" value={Logindata.username} onChange={handlechange}/>
+          <div className="text-2xl">email:</div>
+        <input  className="bg-white border-2 border-black" type="text" required placeholder="Enter your email" name="email" value={Logindata.email} onChange={handlechange}/>
         <div className="text-2xl">Password:</div>
         <input className="bg-white border-2 border-black" type="password" required placeholder="Enter your password" name="password" onChange={handlechange }/>
         <button  className="bg-green-400 rounded-3xl" type="submit" >Submit</button>

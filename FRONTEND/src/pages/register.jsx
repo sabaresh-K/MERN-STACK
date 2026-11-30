@@ -12,7 +12,7 @@ function Register() {
     try{
         const response=await API.post("/api/users/register",data)
         if(response.data.success === true)
-        {
+        { 
             alert("register success")
             Navigate("/",
                 {
@@ -22,7 +22,7 @@ function Register() {
         }
     }   catch(error)
     {
-        console.log(error)
+        console.log(error.response.data)
     }    
 }
     return ( 
