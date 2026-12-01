@@ -11,6 +11,7 @@ app.use(express.json())
 const userRoutes=require("./routes/userRoutes")
 app.use("/api/users",userRoutes)
 
+
 app.listen(5000,()=>
 {
     console.log("the backend is running on the port 5000")
