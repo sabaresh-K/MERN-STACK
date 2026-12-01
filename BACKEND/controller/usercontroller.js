@@ -1,34 +1,36 @@
 const User = require("../models/user")
-
+const bcrypt=require("bcrypt")
 const registerUser = async(req, res) =>{
     try{
+
+
         const { name, email, password, age} = req.body
 
-      if(!name||!email||!password||!age)
+    // if(!name||!email||!password||!age)
+    // {
+    //     res.status(400).json({
+    //         success:false,
+    //         message:"all fields are required"
+    //     })
+    // }
 
-    {
-        res.status(400).json({
-            success:false,
-            message:"all fields are required"
-        })
-    }
-
-            const existinguser= await User.findOne({email})
-
+            
+        
+    const existinguser= await User.findOne({email})
+        console.log(existinguser)
             if(existinguser)
-            {
+            {       
                  return res.status(409).json({
                     success:false,
                     message:"user already exists",
                     data:email
                 })
             }
-
-
+     const    hashedpassword=await bcrypt.hash(password,14)
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             age
         })
 
@@ -40,10 +42,26 @@ const registerUser = async(req, res) =>{
         })
 
     }catch(error){
+   
+        if(error.response==="ValidationError")
+        {
+            return res.status(400).json({
+                success:false,
+                message:error.message
+            })
+        }
+        
+        if(error.code===11000)
+        {
+            return res.status(409).json({
+                success:false,
+                message:error.message
+            })
+        }
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
-            data: error
+            data: error.message
         })
     }
 }
@@ -59,8 +77,8 @@ if(!user)
         message:"the user not found"
     })
 }
-
-if (user.password !== password) {
+const ismatch=await bcrypt.compare(password,user.password)
+if (!ismatch) {
   return res.status(400).json({
     success: false,
     message: "the password is wrong"
