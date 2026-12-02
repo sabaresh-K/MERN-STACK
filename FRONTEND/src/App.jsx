@@ -12,7 +12,7 @@ import Settings from './pages/settings';
 import Register from './pages/register';
 import Login from './pages/login';
 import AdminDashboard from './pages/ADMIN/admindashboard';
-import AdminDetails from './pages/ADMIN/adminDetails';
+import userDetails from './pages/ADMIN/userdetails';
 import AdminSettings from './pages/ADMIN/adminsettings';
 import Admin from './pages/ADMIN/adminlayout';
 
@@ -30,7 +30,7 @@ function App() {
     <Route path="/register" element={<Register/>}/>
     <Route path="/admin" element={<Admin/>}>
       <Route path="dashboard" element={<AdminDashboard/>}/>
-      <Route path="details" element={<AdminDetails/>}/>
+      <Route path="userdetails" element={<userDetails/>}/>
       <Route path="settings" element={<AdminSettings/>}/>
     </Route>
     

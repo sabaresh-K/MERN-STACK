@@ -6,7 +6,7 @@ function Admin() {
             <h2 class="admin-header">ADMIN PAGE</h2>
             <nav class="navigation-bar">
                 <Link to="/admin/dashboard">Dashboard</Link>
-                <Link to="/admin/details">Details</Link>
+                <Link to="/admin/userdetails">Details</Link>
                 <Link to="/admin/settings">Settings</Link>
              </nav>
              <Outlet />

@@ -28,8 +28,9 @@ const[Logindata, setLogindata] = useState({
     if(response.data.success === true)
     {
       alert("login successful")
+      localStorage.setItem("token",response.data.token)
       Navigate("/dashboard",{
-        state:response.data.userdata
+        state:response.data.user
       })
     }
 
