@@ -12,7 +12,7 @@ import Settings from './pages/settings';
 import Register from './pages/register';
 import Login from './pages/login';
 import AdminDashboard from './pages/ADMIN/admindashboard';
-import userDetails from './pages/ADMIN/userdetails';
+import userDetails from "./pages/ADMIN/userdetails";
 import AdminSettings from './pages/ADMIN/adminsettings';
 import Admin from './pages/ADMIN/adminlayout';
 
