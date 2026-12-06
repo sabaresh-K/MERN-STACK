@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import API from "../../components/api";
 
-function userDetails() {
+function UserDetails() {
   const [userdata, setUserData] = useState([]);
 
   useEffect(() => {
@@ -30,13 +30,13 @@ function userDetails() {
       <h1 className="text-2xl text-bold">This is admin dashboard</h1>
       <table className="border-2 border-black">
         <thead>
-          
+          <tr>
             <th className="px-4 py-3">S.no</th>
               <th className="px-4 py-3">User_id</th>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Email</th>
               <th className="px-4 py-3">Age</th>
-          
+          </tr>
         </thead>
         <tbody >
           {userdata.map((user, index) => (
@@ -54,4 +54,4 @@ function userDetails() {
   );
 }
 
-export default userDetails;
+export default UserDetails;
