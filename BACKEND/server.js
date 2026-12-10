@@ -29,7 +29,7 @@ const corsOptions={
             return callback(null,true)
         }
         else{
-            return callback(new error("Not allowed by cors"))
+            return callback(new Error("Not allowed by cors"))
         }
     },
     methods:["GET","PUT","POST","PATCH","DELETE"],

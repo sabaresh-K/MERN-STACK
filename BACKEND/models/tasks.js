@@ -14,10 +14,13 @@ const taskSchema = new mongoose.Schema({
     dueDate:{
         type:Date,
     },
-    createdAt:{
-        type:Date,
-        timestamps: true
+     user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
-})
+},
+ { timestamps: true }
+)
 
 module.exports=mongoose.model("Tasks", taskSchema)

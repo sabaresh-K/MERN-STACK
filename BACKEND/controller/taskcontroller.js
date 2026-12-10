@@ -1,4 +1,4 @@
-const Task = require("../models/task")
+const Task = require("../models/tasks")
 
 
 
@@ -59,15 +59,15 @@ return res.status(200).json({
 
 const deleteTask=async(req,res,next)=>{
     try{
-        const {taskId}=req.params
-        if(!taskId)
+        const {id}=req.params
+        if(!id)
         {
             return res.status(400).json({
                 success:false,
                 message:"the task id is required"
             })
         }
-        const task=await Task.findByIdAndDelete(taskId)
+       const task = await Task.findOneAndDelete({ _id: id, user: req.user.id })
         if(!task)
         {
             return res.status(404).json({
@@ -89,10 +89,10 @@ const deleteTask=async(req,res,next)=>{
 const updateTask=async(req,res,next)=>{
         try{
 
-            const {taskId}=req.params
+            const {id}=req.params
             const {title,description,dueDate}=req.body
 
-            if(!taskId)
+            if(!id )
             {
                 return res.status(400).json({
                     success:false,
@@ -104,13 +104,14 @@ const updateTask=async(req,res,next)=>{
             if(description!==undefined) update.description=description
             if(dueDate!==undefined) update.dueDate=dueDate
 
-            const updatedTask=await Task.findByIdAndUpdate(
-                taskId,
-                update,
-                {
-                    new:true,
-                    runValidators:true
-                })
+            const updatedTask = await Task.findOneAndUpdate(
+             { _id: id, user: req.user.id },
+            update,
+            {
+                 new: true,
+                  runValidators: true 
+                }
+)
             if(!updatedTask)
             {
                 return res.status(404).json({
