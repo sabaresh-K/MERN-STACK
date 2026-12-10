@@ -19,10 +19,10 @@ const addTask = async (req, res, next)=>{
     dueDate,
     user: req.user.id
 })
-return res.status(201).json({
+return res.status(200).json({
     success: true,
     message: "Task added successfully",
-    data: task
+    
 })
 
     }
@@ -46,7 +46,7 @@ if(!tasks)
 return res.status(200).json({
     success: true,
     message: "Tasks retrieved successfully",
-    data: tasks
+  
 })
 
     }
@@ -122,7 +122,7 @@ const updateTask=async(req,res,next)=>{
             return res.status(200).json({
                 success:true,
                 message:"the task updated successfully",
-                data:updatedTask
+                
             })
 
         }catch(error)
