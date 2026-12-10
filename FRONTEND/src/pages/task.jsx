@@ -20,16 +20,17 @@ function Task() {
     setErrorMessage(error.response?.data?.message || error.message);
   };
 
-  const getTask = async (req, res, next) => {
+    const getTasks = async () => {
     try {
-        const tasks = await Task.find({ user: req.user.id })
-
-        return res.status(200).json({ data: tasks })
+      const response = await API.get("/api/tasks/gettask", getConfig());
+      setTasks(response.data.data);
+      setErrorMessage("");
+    } catch (error) {
+      showError(error);
+    } finally {
+      setLoading(false);
     }
-    catch (error) {
-        next(error)
-    }
-}
+  };
 
   useEffect(() => {
     getTasks();
